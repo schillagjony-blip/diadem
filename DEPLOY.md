@@ -48,10 +48,16 @@ Zusätzlich anlegen: eine leere Datei `.nojekyll` im Wurzelverzeichnis.
 - Chrome/Edge zeigt das Installieren-Symbol in der Adressleiste (Manifest gültig).
 - Nach einmaligem Laden offline neu laden → Spiel startet trotzdem.
 
-## Schritt 4 – Updates (bei jeder künftigen Änderung)
-1. Im Code die Konstante `APPV` erhöhen (z. B. `"10.3"` → `"10.4"`), Suche nach `const APPV=`.
-2. `version.json` auf dieselbe Nummer setzen, mit kurzem Text: `{"v":"10.4","t":"Neue Einheit: …"}`
-3. Committen und pushen. Die installierte App prüft alle 4 Minuten und beim Zurückkehren in die App und zeigt dann das Update-Banner.
+## Schritt 4 – Updates (automatisch)
+Repo: `https://github.com/schillagjony-blip/diadem`, Seite: `https://schillagjony-blip.github.io/diadem/`.
+Pages läuft über GitHub Actions (`.github/workflows/publish.yml`). Bei **jedem Push auf `main`** (auch Bearbeiten direkt auf github.com):
+1. Die Automatik erhöht `APPV` in `index.html` um 0.1 und schreibt `version.json` (Text = erste Zeile der Commit-Nachricht) und committet das selbst.
+2. Danach veröffentlicht sie die Seite neu (ca. 1 Minute).
+3. Die installierte App prüft alle 4 Minuten und beim Zurückkehren und zeigt dann das Update-Banner.
+
+**Also: `APPV`/`version.json` NICHT von Hand ändern.** Vor dem nächsten Push immer erst `git pull` (die Automatik hat einen Versions-Commit dazugelegt).
+Die Commit-Nachricht kurz und verständlich auf Deutsch schreiben, sie erscheint im Banner (z. B. „Neue Einheit: Katapult“).
+`[keine-version]` in der Commit-Nachricht = veröffentlichen ohne Versionssprung.
 
 ## Hinweise
 - Spielinhalte zu Game of Thrones und Herr der Ringe gehören den Rechteinhabern. Für privates Spielen okay, die öffentliche Adresse nicht weit verbreiten.
