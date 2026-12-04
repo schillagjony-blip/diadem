@@ -3,7 +3,7 @@ import bpy, bmesh, math, json, base64, struct, sys
 from mathutils import Vector, Matrix, Euler
 OUT=sys.argv[sys.argv.index("--")+1]
 # Regionen (Farben werden im Spiel je Seite/Epoche gesetzt)
-R=dict(coat=0,lite=1,shield=2,skin=3,metal=4,dark=5,white=6,wood=7,boot=8,hair=9,bronze=10,pants=11,cloth=12,gold=13,horse=14,mane=15,hoof=16,mail=17)
+R=dict(coat=0,lite=1,shield=2,skin=3,metal=4,dark=5,white=6,wood=7,boot=8,hair=9,bronze=10,pants=11,cloth=12,gold=13,horse=14,mane=15,hoof=16,mail=17,fur=18,quilt=19)
 def clear():
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete()
     for m in list(bpy.data.meshes):bpy.data.meshes.remove(m)
@@ -391,5 +391,6 @@ tank("w1");export("tank_w1")
 for k in("a","b","c"):tank(k);export(f"tank_w2{k}")
 
 horse();export("horse")
+exec(open(sys.argv[sys.argv.index("--python")+1].replace("build.py","fic.py")).read())
 json.dump(MODELS,open(OUT,"w"),separators=(",",":"))
 print("OK",sum(len(v["p"])+len(v["i"]) for v in MODELS.values()))
