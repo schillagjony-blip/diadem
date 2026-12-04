@@ -203,3 +203,4 @@ for st in GEARH:
     for kind,fn in GEARH[st].items():fn();export(f"fg_{st}_{kind}")
 SPARTA={"inf":lambda:(spear_down(2.5),aspis(emk="lambda")),"pik":lambda:(spearF(2.8),aspis((.36,.3,1.12),emk="lambda")),"bow":lambda:bowF(.5),"rider":lambda:spearF(2.6)}
 for kind,fn in SPARTA.items():fn();export(f"fg_sparta_{kind}")
+exec(open(sys.argv[sys.argv.index("--python")+1].replace("build.py","ldr.py")).read())
