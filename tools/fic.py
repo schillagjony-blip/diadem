@@ -200,7 +200,66 @@ def bodyF(st):
         for i in range(3):torus(.145-.01*i,.025,(0,0,1.77+i*.05),rot=(0,.15,0),reg="dark",seg=14)
         box((.03,.2,.09),(.12,0,1.63),reg="gold",bev=.01)
         belt="gold"
+    elif st=="jeru":
+        body0("mail","mail");skirt("mail",.76,.52,.235,.25)
+        tube([(-.005,0,1.47),(0,0,1.38),(.008,0,1.22),(.004,0,1.02),(0,0,.86),(0,0,.6)],[.16,.215,.2,.2,.245,.27],reg="coat",seg=20,ell=.7,side=(0,1,0),caps=False)
+        torus(.268,.016,(0,0,.61),rot=(0,0,0),reg="shield",seg=22)
+        jcross(.162,1.17,1.15)
+        pauld("mail",1,.1)
+        tube([(0,0,1.6),(0,0,1.72),(0,0,1.84),(0,0,1.9),(0,0,1.92)],[.146,.149,.142,.12,.05],reg="metal",seg=18)
+        box((.012,.2,.022),(.147,0,1.76),reg="dark");box((.012,.03,.14),(.148,0,1.69),reg="lite")
+        for i in range(6):sph(.008,(.147,(i-2.5)*.02,1.66),reg="dark",seg=4,ring=3)
+        tube([(0,0,1.5),(0,0,1.61)],[.13,.144],reg="mail",seg=14,caps=False)
+        capeF("shield",.6)
     torus(.2,.025,(0,0,HIP+.07),reg=belt,seg=18)
+def jcross(x,z,s,reg="lite",y=0):
+    box((.012,.05*s,.32*s),(x,y,z),reg=reg);box((.012,.24*s,.05*s),(x,y,z+.04*s),reg=reg)
+    for dy,dz in((-.08,.1),(.08,.1),(-.08,-.06),(.08,-.06)):box((.012,.022*s,.07*s),(x,y+dy*s,z+dz*s),reg=reg);box((.012,.06*s,.02*s),(x,y+dy*s,z+dz*s+.01*s),reg=reg)
+def baldwinF():
+    """Balduin IV.: weiße Kapuze, Silbermaske mit Gesicht, Krone, langes Gewand, blauer Umhang (Reiterhaltung, ohne Beine/Arme)."""
+    body0("coat","coat")
+    tube([(-.005,0,1.47),(0,0,1.38),(.008,0,1.22),(.004,0,1.02),(0,0,.86),(0,0,.5)],[.165,.222,.207,.207,.262,.3],reg="coat",seg=22,ell=.72,side=(0,1,0),caps=False)
+    torus(.3,.02,(0,0,.51),reg="shield",seg=22);torus(.2,.02,(0,0,1.46),reg="shield",seg=20);torus(.21,.028,(0,0,HIP+.07),reg="lite",seg=20)
+    box((.012,.05,.92),(.2,0,1.0),reg="shield");jcross(.168,1.2,1.15)
+    cyl(.056,.062,(0,0,1.5),(0,0,1.6),reg="coat")
+    sph(.142,(-.02,0,1.74),sc=(.95,1.05,1.08),reg="coat",seg=18,ring=12)                    # Kapuze
+    tube([(-.02,0,1.55),(-.01,0,1.48)],[.15,.2],reg="coat",seg=18,caps=False)               # Kapuzenkragen
+    # Silbermaske mit geformtem Gesicht
+    sph(.106,(.05,0,1.715),sc=(.62,.98,1.12),reg="metal",seg=20,ring=14)
+    sph(.03,(.12,0,1.705),sc=(1.1,.7,1.6),reg="metal",seg=8,ring=6)                         # Nase
+    for s_ in(1,-1):
+        sph(.03,(.11,.045*s_,1.765),sc=(.8,1.2,.45),reg="metal",seg=8,ring=6)               # Brauenbogen
+        box((.02,.032,.01),(.118,.042*s_,1.742),reg="dark",rot=(0,0,-.15*s_))               # Augenschlitz
+        sph(.022,(.093,.058*s_,1.672),sc=(.6,1,.8),reg="metal",seg=8,ring=6)                  # Wangen
+    box((.015,.04,.006),(.124,0,1.645),reg="dark");sph(.028,(.105,0,1.618),sc=(.9,1.2,.7),reg="metal",seg=8,ring=6)   # Mund, Kinn
+    # Krone
+    torus(.138,.017,(0,0,1.85),reg="lite",seg=22)
+    for i in range(8):
+        a=i/8*6.283;cx,cy=math.cos(a)*.138,math.sin(a)*.138
+        cyl(.018,.0,(cx,cy,1.86),(cx,cy,1.94 if i%2==0 else 1.91),seg=5,reg="lite")
+        if i%2==0:sph(.014,(cx,cy,1.945),reg="lite",seg=6,ring=4)
+    capeF("shield",.48)
+    cyl(.02,.02,(.4,-.09,1.26),(.1,-.09,2.4),seg=6,reg="lite");sph(.045,(.1,-.09,2.43),reg="lite")   # Zepter
+def caparF(reg="coat"):
+    """Pferdedecke, weich fallend, mit Kreuzen an den Seiten."""
+    bm=bmesh.new();rows=[]
+    for j in range(9):
+        x=-.88+j*.19;ring=[]
+        for i in range(13):
+            a=math.radians(-100+i*200/12);R=.4+.02*math.sin(j*.7)
+            zt=1.24+(.04 if -.4<x<.4 else 0);y=math.sin(a)*R*1.05;z=zt+math.cos(a)*R*.55
+            if abs(a)>math.radians(70):z=min(z,zt-.05)-(abs(a)-math.radians(70))*1.0;y=math.copysign(R*1.05+.02*(abs(a)-math.radians(70)),a)
+            ring.append(bm.verts.new((x,y,z)))
+        rows.append(ring)
+    for j in range(8):
+        for i in range(12):bm.faces.new((rows[j][i],rows[j][i+1],rows[j+1][i+1],rows[j+1][i]))
+    me=bpy.data.meshes.new("cp");bm.to_mesh(me);bm.free();o=bpy.data.objects.new("cp",me);bpy.context.collection.objects.link(o)
+    bpy.context.view_layer.objects.active=o;m=o.modifiers.new("s","SOLIDIFY");m.thickness=.02;bpy.ops.object.modifier_apply(modifier="s")
+    for p in me.polygons:p.use_smooth=True
+    tag(o,reg)
+    for s in(1,-1):
+        i0=len(PARTS);jcross(0,.95,1.3);
+        for o2 in PARTS[i0:]:o2.data.transform(Matrix.Translation((-.15,.445*s,0))@Matrix.Rotation(math.radians(90*s),4,'Z'));o2.data.update()
 # ---- Waffen
 RH=(.07,-.22,.86);LH=(.07,.22,.86)
 def sword(p=RH,L=.8,reg="metal",curved=False):
@@ -256,6 +315,7 @@ GEAR={
  "hobbit":{"inf":lambda:sword(RH,.45),"pik":lambda:spearF(2.0),"bow":lambda:bowF(.42),"rider":lambda:sword((.4,-.09,1.26),.45)},
  "orc":{"inf":lambda:(sword(RH,.7,"dark",curved=True),shR(.3,"dark","metal")),"pik":lambda:spearF(2.8,"dark"),"bow":lambda:bowF(.55,"dark"),"rider":lambda:sword((.4,-.09,1.26),.7,"dark",curved=True)},
  "uruk":{"inf":lambda:(sword(RH,.85,"metal"),shKite("dark","white",(.3,.25,1.0),1.15)),"pik":lambda:spearF(4.2,"dark"),"bow":xbow,"rider":lambda:sword((.4,-.09,1.26),.8,"metal",curved=True)},
+ "jeru":{"inf":lambda:(sword(),shKite("shield","lite")),"pik":lambda:(spearF(3.4),shKite("shield","lite",(.36,.3,1.1))),"bow":xbow,"rider":lambda:(lance(),shKite("shield","lite",(.05,.33,1.25)))},
  "harad":{"inf":lambda:(spear_down(2.2),shR(.3,"coat","gold")),"pik":lambda:spearF(3.0,"gold"),"bow":lambda:bowF(.55),"rider":lambda:spearF(2.6,"gold")},
 }
 def wolf():
@@ -280,4 +340,6 @@ for st in STYLES:
     for kind,fn in GEAR[st].items():
         fn();export(f"fg_{st}_{kind}")
 capeF("coat",.5);export("fcape")
+baldwinF();export("bal_ldr")
+caparF("coat");export("capar")
 wolf();export("wolf")
