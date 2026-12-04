@@ -1657,7 +1657,7 @@ const ta=Math.max(0,Math.min(1,t/.2)*(1-Math.max(0,(t-.45)/.2)));if(ta>0){x.glob
 if(t>=.86)fin();requestAnimationFrame(fr)}const L_=$("lgo");L_.className="on";let st_=0;const go_=sk=>{if(st_)return;st_=1;clearTimeout(tm_);T0=performance.now()-(sk?DUR*.55:0);requestAnimationFrame(fr);if(sk)L_.className="";else{L_.className="on out";setTimeout(()=>{if(L_.className.includes("out"))L_.className=""},650)}},tm_=setTimeout(()=>go_(0),2000);L_.onclick=()=>go_(1)}
 
 /* ---- App: Offline-Speicher + automatische Updates ---- */
-const APPV="10.24";(function(){if(!/^https?:/.test(location.protocol))return;let inF=false;try{inF=window.top!==window}catch(e){inF=true}if(inF)return;
+const APPV="10.25";(function(){if(!/^https?:/.test(location.protocol))return;let inF=false;try{inF=window.top!==window}catch(e){inF=true}if(inF)return;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 const upd=v=>{if($("updb"))return;const e=document.createElement("div");e.id="updb";e.className="gl";e.innerHTML=`<b>👑 Neue Version ${v.v}</b><span>${v.t||""}</span><button>Jetzt laden</button><i>✕</i>`;e.querySelector("button").onclick=()=>location.reload();e.querySelector("i").onclick=()=>e.remove();document.body.appendChild(e)};
 const chk=()=>fetch("version.json?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.v&&v.v!==APPV)upd(v)}).catch(()=>{});setTimeout(chk,5000);setInterval(chk,4*60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})();
