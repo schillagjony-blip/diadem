@@ -8,6 +8,8 @@ def clear():
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete()
     for m in list(bpy.data.meshes):bpy.data.meshes.remove(m)
 PARTS=[]
+QF=.6
+def QS(n,mn=5):return max(mn,int(round(n*QF)))
 def tag(o,reg,limb=0):
     me=o.data
     a=me.attributes.new("reg","INT","POINT");b=me.attributes.new("limb","INT","POINT")
@@ -20,9 +22,11 @@ def finish(o,smooth=True):
         for p in o.data.polygons:p.use_smooth=True
     o.select_set(False);return o
 def sph(r,loc,sc=(1,1,1),seg=12,ring=8,reg="coat",limb=0,rot=(0,0,0)):
+    seg=QS(seg);ring=QS(ring,4)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg,ring_count=ring,radius=r,location=loc,rotation=rot)
     o=bpy.context.object;o.scale=sc;finish(o);return tag(o,reg,limb)
 def cyl(r1,r2,a,b,seg=10,reg="coat",limb=0,cap=True):
+    seg=QS(seg)
     a=Vector(a);b=Vector(b);d=b-a;L=d.length
     bpy.ops.mesh.primitive_cone_add(vertices=seg,radius1=r1,radius2=r2,depth=L,location=(a+b)/2,end_fill_type='NGON' if cap else 'NOTHING')
     o=bpy.context.object;o.rotation_mode='QUATERNION';o.rotation_quaternion=Vector((0,0,1)).rotation_difference(d.normalized());finish(o);return tag(o,reg,limb)
@@ -34,11 +38,13 @@ def box(sz,loc,reg="coat",limb=0,rot=(0,0,0),bev=0.0):
         for p in o.data.polygons:p.use_smooth=True
     return tag(o,reg,limb)
 def torus(R1,r,loc,rot=(0,0,0),reg="lite",arc=None,seg=16):
-    bpy.ops.mesh.primitive_torus_add(major_radius=R1,minor_radius=r,major_segments=seg,minor_segments=6,location=loc,rotation=rot)
+    seg=QS(seg)
+    bpy.ops.mesh.primitive_torus_add(major_radius=R1,minor_radius=r,major_segments=seg,minor_segments=4,location=loc,rotation=rot)
     o=bpy.context.object;finish(o);return tag(o,reg,0)
 
 def tube(pts,rads,reg="coat",limb=0,seg=12,ell=1.0,caps=True,side=None):
     """Röhre entlang Polylinie, Radius je Punkt, elliptisch (ell = Tiefe/Breite)."""
+    seg=QS(seg)
     bm=bmesh.new();P=[Vector(p) for p in pts];rings=[]
     for i,p in enumerate(P):
         d=(P[min(i+1,len(P)-1)]-P[max(i-1,0)]).normalized()
