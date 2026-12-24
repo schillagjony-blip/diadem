@@ -1679,6 +1679,76 @@ hist:"Rund 220.000 Preußen gegen 215.000 Österreicher und Sachsen. Als die 2. 
 wi:[{id:"kp",n:"Der Kronprinz verspätet sich",d:"Die 2. Armee kommt anderthalb Stunden später.",delay:["KP",90]},{id:"rm",n:"Benedek greift früh an",d:"Rammings Reserve greift schon um 11:00 an.",delay:["RM",-240]}]});
 {const ORD=["cannae","alesia","azincourt","breitenfeld","hoechstaedt","leuthen","yorktown","marengo","austerlitz","jena","aspern","wagram","borodino","leipzig","waterloo","koeniggraetz"];DETS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
 
+Object.assign(G,{sobieski:{n:"Jan III. Sobieski",e:"17. Jh.",j:"1683",p:"🦅",q:"Wir kamen, sahen, und Gott siegte",b:{cav:1.3},t:"Husarensturm: Reiter +30% Angriff",u:[["cav","Geflügelte Husaren","🦅"],["cav","Pancerni","🛡️"],["inf","Polnische Infanterie","⚔️"],["inf","Dragoner zu Fuß","🔥"],["art","Polnische Artillerie","💥"],["cav","Leichte Reiter","🐎"]]},
+karamustafa:{n:"Kara Mustafa Pascha",e:"17. Jh.",j:"1683",p:"🌙",q:"Wien soll fallen",b:{d:1.1},t:"Laufgräben: +10% Verteidigung",u:[["inf","Janitscharen","🌙"],["inf","Janitscharen der Pforte","⚔️"],["inf","Azaps","🛡️"],["bow","Osmanische Bogenschützen","🏹"],["art","Belagerungsartillerie","💥"],["cav","Sipahis","🐎"],["cav","Krimtataren","🐴"]]}});
+Object.assign(UNI,{sobieski:["#b8202a","#e6e1d3","#b8202a","König von Polen und Großfürst von Litauen. Führte 1683 das Entsatzheer vor Wien und ritt an der Spitze des größten Reiterangriffs der Geschichte."],karamustafa:["#2a7a3a","#d9b44a","#a8201a","Großwesir des Osmanischen Reiches. Belagerte 1683 Wien zwei Monate lang; nach der Niederlage am Kahlenberg wurde er in Belgrad hingerichtet."]});
+Object.assign(FSTY,{karamustafa:"sarac"});
+Object.assign(LDF,{sobieski:["c17","furhat","mous","saber","#e6e2da",{0:"#b8202a",1:"#d9b25e",2:"#b8202a"},"#3a2a1e"],karamustafa:["robe","turban","beard","saber","#4a3220",{0:"#2a7a3a",1:"#d9b25e",2:"#a8201a"},"#2a1e14"]});
+DPAL.por={coat:"#2e3f78",lite:"#e6d8a0",shield:"#2e3f78"};
+DETS.push(
+{id:"wien1683",n:"Wien 1683",i:"🦅",y:"12. September 1683",t:["6:00","19:00"],tod:0,wx:0,dl:[.4,.55],g:["sobieski","karamustafa"],ln:[null,"Kara Mustafa Pascha"],sn:["Jan III. Sobieski (Entsatzheer)","Kara Mustafa (Osmanen)"],
+st:["Steig vom Kahlenberg herab und befrei Wien – am Abend mit den Flügelhusaren.","Halte das Entsatzheer auf und nimm Wien, bevor die Husaren kommen."],
+d:"Die Schlacht am Kahlenberg: Das Entsatzheer befreit das belagerte Wien – mit dem größten Reiterangriff der Geschichte.",
+k:"Seit zwei Monaten belagern die Osmanen Wien, ihre Laufgräben reichen bis an die Mauern. Das Entsatzheer steht auf dem Kahlenberg und in den Hügeln des Wienerwalds. Dazwischen Weingärten und die Dörfer Nussdorf, Heiligenstadt, Döbling und Gersthof, dahinter das Zeltlager des Großwesirs. Die Polen kommen über den rechten Flügel durch schwieriges Gelände.",
+z:[{x:900,y:300,r:80,t:"v"},{x:400,y:90,r:28,t:"v"},{x:480,y:170,r:28,t:"v"},{x:520,y:265,r:28,t:"v"},{x:560,y:400,r:28,t:"v"},{x:150,y:110,r:80,t:"h"},{x:210,y:300,r:90,t:"h"},{x:230,y:480,r:90,t:"h"},{x:90,y:400,r:70,t:"f"},{x:60,y:200,r:55,t:"f"},
+{x:792,y:140,w:14,h:320,t:"g"}],rd:[[[150,110],[400,90],[900,300]],[[210,300],[520,265],[900,300]],[[230,480],[560,400],[900,300]]],
+vp:[{n:"Kahlenberg",x:150,y:110,r:50,o:0},{n:"Zeltlager des Großwesirs",x:690,y:360,r:45,o:1},{n:"Wien",x:900,y:300,r:60,o:0}],
+u:[[0,"inf","Kaiserliche Infanterie (Lothringen)","🦅","sobieski",300,90,{rel:"6:00",obj:[400,90],md:"aut"}],[0,"inf","Kaiserliche Infanterie II","⚔️","sobieski",320,160,{rel:"6:30",obj:[480,170],md:"aut"}],
+[0,"cav","Kaiserliche Kürassiere","🐎","sobieski",280,220,{rel:"10:00",obj:[520,265],md:"aut"}],[0,"art","Kaiserliche Artillerie","💥","sobieski",250,140,{md:"aut"}],
+[0,"inf","Sachsen (Johann Georg)","🛡️","sobieski",300,280,{rel:"11:00",obj:[520,265],md:"aut"}],[0,"inf","Bayern (Max Emanuel)","🦁","sobieski",300,350,{rel:"12:00",obj:[560,330],md:"bav"}],
+[0,"inf","Polnische Infanterie","⚔️","sobieski",12,400,{rt:"13:00",obj:[560,400],tag:"PL"}],[0,"art","Polnische Artillerie","💥","sobieski",12,450,{rt:"13:30",obj:[320,440],tag:"PL"}],
+[0,"cav","Pancerni","🛡️","sobieski",12,430,{rt:"16:00",obj:[560,420],tag:"PL"}],
+[0,"cav","Geflügelte Husaren I","🦅","sobieski",12,470,{rt:"16:30",obj:[690,360],tag:"PL",hp:1.15}],[0,"cav","Geflügelte Husaren II","🦅","sobieski",12,520,{rt:"16:35",obj:[690,380],tag:"PL",hp:1.15}],
+[0,"cav","Husaren des Königs","👑","sobieski",12,560,{rt:"16:40",obj:[690,360],tag:"PL",hp:1.15}],
+[0,"inf","Wiener Garnison (Starhemberg)","🏰","sobieski",900,300,{def:80,rel:"17:30",obj:[790,300],md:"aut",hp:1.2}],[0,"inf","Wiener Bürgermiliz","🛡️","sobieski",920,220,{def:70,md:"aut",hp:.8}],
+[0,"art","Wiener Festungsartillerie","💥","sobieski",880,300,{md:"aut"}],
+[1,"inf","Janitscharen in den Laufgräben","🌙","karamustafa",780,240,{def:60}],[1,"inf","Janitscharen in den Laufgräben II","🌙","karamustafa",780,360,{def:60}],[1,"art","Belagerungsartillerie","💥","karamustafa",760,300,{}],
+[1,"inf","Janitscharen der Pforte","⚔️","karamustafa",560,330,{def:140,hp:1.1}],[1,"inf","Azaps","🛡️","karamustafa",470,150,{def:110}],[1,"inf","Azaps II","🛡️","karamustafa",500,230,{def:110}],
+[1,"bow","Osmanische Bogenschützen","🏹","karamustafa",450,320,{def:130}],[1,"art","Osmanische Feldgeschütze","💥","karamustafa",520,200,{}],
+[1,"cav","Sipahis","🐎","karamustafa",560,450,{rel:"10:00",obj:[320,170]}],[1,"cav","Sipahis II","🐎","karamustafa",600,500,{def:220}],[1,"cav","Krimtataren","🐴","karamustafa",650,560,{def:200}],
+[1,"cav","Garde des Großwesirs","👑","karamustafa",700,360,{def:150}]],
+ev:[{t:"6:00",l:"Messe auf dem Kahlenberg – die Kaiserlichen greifen Nussdorf an",m:["6:00 – Nach der Messe auf dem Kahlenberg greifen die Kaiserlichen Nussdorf an.","6:00 – Das Entsatzheer steigt vom Kahlenberg herab!"],at:[400,90]},
+{t:"8:00",l:"Kampf um die Weingärten von Heiligenstadt",m:["8:00 – In den Weingärten von Heiligenstadt wird um jeden Meter gekämpft.","8:00 – Halte die Weingärten von Heiligenstadt!"],at:[480,170]},
+{t:"10:00",l:"Gegenangriff der Sipahis",m:["10:00 – Osmanische Reiter greifen die Kaiserlichen an!","10:00 – Sipahis, greift die Kaiserlichen an!"],at:[350,180]},
+{t:"12:00",l:"Sachsen und Bayern rücken in der Mitte vor",m:["12:00 – Sachsen und Bayern rücken auf Döbling vor.","12:00 – Das Entsatzheer drückt auf die Mitte."],at:[520,280]},
+{t:"13:00",l:"Die Polen erreichen den rechten Flügel",tag:"PL",m:["13:00 – Die polnische Infanterie kämpft sich durch die Hügel heran.","13:00 – Polen auf deiner linken Flanke!"],at:[200,450]},
+{t:"15:00",l:"Kara Mustafa will Wien noch stürmen",m:["15:00 – Kara Mustafa treibt seine Janitscharen gegen die Mauern.","15:00 – Jetzt Wien stürmen, bevor alles verloren ist!"],at:[820,300]},
+{t:"16:30",l:"Die Flügelhusaren erscheinen",tag:"PL",m:["16:30 – Die Flügelhusaren sammeln sich auf den Hügeln. König Sobieski reitet an der Spitze!","16:30 – Auf den Hügeln glänzen Tausende Reiter – die polnischen Husaren!"],at:[230,500]},
+{t:"17:00",l:"Der größte Reiterangriff der Geschichte",tag:"PL",m:["17:00 – Angriff! 18.000 Reiter donnern die Hänge hinab auf das Zeltlager des Großwesirs!","17:00 – 18.000 Reiter stürmen die Hänge herab!"],at:[600,380]},
+{t:"17:30",l:"Starhemberg bricht aus Wien aus",m:["17:30 – Starhembergs Garnison bricht aus der Stadt aus!","17:30 – Ausfall aus Wien in deinen Rücken!"],at:[820,300]},
+{t:"18:00",tod:2,m:"18:00 – Die Sonne sinkt über dem Wienerwald."}],
+hist:"Wien wurde nicht erobert, sondern zwei Monate belagert – die Stadt stand kurz vor dem Fall. Am 12. September 1683 befreite ein Entsatzheer von rund 70.000 Polen, Kaiserlichen und Reichstruppen die Stadt. Der Angriff der Flügelhusaren unter König Jan III. Sobieski zerschlug das osmanische Heer. Kara Mustafa floh und wurde in Belgrad hingerichtet; in den folgenden Jahren verloren die Osmanen Ungarn.",
+wi:[{id:"pl",n:"Die Polen verspätet",d:"Sobieskis Heer kommt eine Stunde später.",delay:["PL",60]},{id:"st",n:"Sturm auf Wien",d:"Eine osmanische Sturmkolonne greift um 14:00 die Stadt an.",add:[[1,"inf","Sturmkolonne der Janitscharen","🔥","karamustafa",740,300,{rel:"14:00",obj:[900,300],hp:1.1}],[1,"inf","Mineure und Azaps","⛏️","karamustafa",760,180,{rel:"14:10",obj:[900,260]}]]}]},
+{id:"busaco",n:"Buçaco",i:"⛰️",y:"27. September 1810",t:["6:00","16:00"],tod:0,wx:2,g:["ney","well"],ln:["Marschall Masséna",null],sn:["Masséna (Frankreich)","Wellington (Briten & Portugiesen)"],
+st:["Stürm im Morgennebel den Höhenzug von Buçaco.","Halte den Kamm – Picton, Craufurd und die Portugiesen stehen bereit."],
+d:"Wellington in Portugal: Briten und Portugiesen halten den Höhenzug von Buçaco gegen Massénas Armee.",
+k:"Ein langer, steiler Höhenzug in Mittelportugal (+30 % Verteidigung). Wellingtons Truppen stehen verdeckt hinter dem Kamm, oben das Kloster von Buçaco im ummauerten Wald. Die Franzosen müssen bergauf: im Süden über den Pass von San Antonio, im Norden über das Dorf Sula.",
+z:[{x:520,y:120,r:28,t:"v"},{x:430,y:150,r:26,t:"v"},{x:790,y:140,r:24,t:"v"},{x:840,y:120,r:60,t:"f"},
+{x:705,y:60,r:80,t:"h"},{x:705,y:180,r:80,t:"h"},{x:705,y:300,r:80,t:"h"},{x:705,y:420,r:80,t:"h"},{x:705,y:540,r:80,t:"h"},{x:300,y:300,r:70,t:"h"}],
+rd:[[[0,140],[430,150],[520,120],[790,140],[1000,150]],[[0,460],[560,460],[1000,470]],[[790,140],[705,300],[700,460]]],
+vp:[{n:"Kloster von Buçaco",x:790,y:140,r:42,o:1},{n:"Kamm von Buçaco",x:705,y:300,r:45,o:1},{n:"Pass von San Antonio",x:690,y:460,r:42,o:1}],
+u:[[0,"inf","Division Merle (Reynier)","🦅","ney",420,420,{rel:"6:00",obj:[700,440]}],[0,"inf","Division Heudelet (Reynier)","⚔️","ney",420,500,{rel:"6:15",obj:[700,500]}],
+[0,"bow","Voltigeure Reynier","🔔","ney",460,460,{rel:"6:00",obj:[650,460]}],[0,"art","Batterie Reynier","💥","ney",440,470,{}],
+[0,"inf","Division Loison (Ney)","🔥","ney",400,140,{rel:"8:00",obj:[700,150]}],[0,"inf","Division Marchand (Ney)","⚜️","ney",400,220,{rel:"8:15",obj:[700,210]}],
+[0,"bow","Tirailleurs Loison","🔔","ney",460,120,{rel:"7:45",obj:[520,120]}],[0,"art","Batterie Ney","💥","ney",440,170,{}],
+[0,"inf","Korps Junot","🛡️","ney",250,300,{rel:"11:00",obj:[705,300],tag:"JU"}],[0,"cav","Dragoner Montbrun","🐎","ney",250,380,{def:200}],
+[1,"inf","3. Division Picton","🏴","well",705,430,{def:140,hp:1.2}],[1,"inf","88th Connaught Rangers","☘️","well",720,500,{def:140,hp:1.2}],
+[1,"inf","Leichte Division Craufurd","🦅","well",690,140,{def:120,hp:1.2}],[1,"bow","95th Rifles","🟢","well",600,125,{def:120,hp:1.2}],
+[1,"bow","Portugiesische Caçadores","🇵🇹","well",610,200,{def:120,md:"por"}],[1,"inf","Portugiesische Brigade Pack","⚔️","well",705,220,{def:140,md:"por"}],
+[1,"inf","1. Division Spencer","👑","well",720,300,{def:160,hp:1.2}],[1,"inf","Portugiesische Brigade Coleman","🛡️","well",720,370,{def:150,md:"por"}],
+[1,"inf","5. Division Leith","🦁","well",740,580,{rel:"7:00",obj:[700,460],hp:1.2}],
+[1,"art","Royal Artillery Ross","💥","well",720,250,{}],[1,"art","Portugiesische Artillerie","💥","well",720,420,{md:"por"}],[1,"cav","Leichte Dragoner","🐎","well",850,300,{def:200}]],
+ev:[{t:"6:00",l:"Im Nebel stürmt Reynier den Pass von San Antonio",m:["6:00 – Dichter Nebel. Reynier, stürm den Pass von San Antonio!","6:00 – Aus dem Nebel steigen französische Kolonnen den Hang herauf!"],at:[650,460]},
+{t:"6:30",l:"Picton und die Connaught Rangers werfen die Franzosen zurück",m:["6:30 – Picton und die Connaught Rangers greifen mit dem Bajonett an!","6:30 – Connaught Rangers, Bajonett gefällt!"],at:[700,470]},
+{t:"7:00",l:"Leith marschiert nach Norden zur Hilfe",m:["7:00 – Leiths 5. Division eilt Picton zu Hilfe.","7:00 – Leith, verstärk Picton am Pass!"],at:[720,540]},
+{t:"8:00",l:"Der Nebel lichtet sich – Ney greift bei Sula an",wx:1,m:["8:00 – Der Nebel lichtet sich. Ney, greif über Sula das Kloster an!","8:00 – Nebel weg: Neys Korps steigt bei Sula den Hang herauf."],at:[520,120]},
+{t:"8:30",l:"Craufurds Hinterhalt am Kloster",m:["8:30 – Hinter dem Kamm springt die Leichte Division auf: Hinterhalt!","8:30 – Craufurd: „Now, 52nd, avenge the death of Sir John Moore!“"],at:[690,140]},
+{t:"11:00",l:"Junots Reserve – letzter Versuch in der Mitte",tag:"JU",m:["11:00 – Junot, versuch es in der Mitte!","11:00 – Junots Reservekorps greift die Mitte an."],at:[600,300]},
+{t:"13:00",l:"Masséna bricht den Angriff ab",m:["13:00 – Die Angriffe sind gescheitert. Halte, was du hast – oder wage einen letzten Sturm.","13:00 – Die Franzosen ziehen sich zurück. Halte den Kamm!"],at:[500,300]}],
+hist:"Wellington hielt mit rund 50.000 Briten und Portugiesen den Höhenzug gegen 65.000 Franzosen unter Masséna. Die Franzosen verloren etwa 4.500 Mann, die Alliierten rund 1.250 – die Hälfte davon Portugiesen, die hier erstmals ihren Wert bewiesen. Masséna umging die Stellung, stand aber bald vor den uneinnehmbaren Linien von Torres Vedras.",
+wi:[{id:"nofog",n:"Kein Nebel",d:"Die Briten sehen die Kolonnen von Anfang an.",wx:1},{id:"ju",n:"Ohne Junots Reserve",d:"Junots Korps bleibt in der Reserve.",rm:"JU"}]});
+{const ORD=["cannae","alesia","azincourt","breitenfeld","wien1683","hoechstaedt","leuthen","yorktown","marengo","austerlitz","jena","aspern","wagram","busaco","borodino","leipzig","waterloo","koeniggraetz"];DETS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
+
 function detBattle(){const B=DETS[dSel],p=dSide,X=x=>p?1000-x:x,XR=(x,w)=>p?1000-x-w:x,W=(B.wi||[]).filter(w=>dWi.has(B.id+":"+w.id));
 DETB={tod:OPT.tod,wx:OPT.wx,map:OPT.map,army:OPT.army,rf:OPT.rf,gs:[...gs],mp};let wx=B.wx;for(const w of W)if(w.wx!=null)wx=w.wx;Object.assign(OPT,{tod:B.tod,wx,map:1,army:1,rf:0});
 const t0=hm(B.t[0]),t1=hm(B.t[1]),C=v=>typeof v=="string"?(hm(v)-t0)*900/(t1-t0):v,dl={};for(const w of W)if(w.delay)dl[w.delay[0]]=(dl[w.delay[0]]||0)+w.delay[1]*900/(t1-t0);
@@ -2922,7 +2992,7 @@ schukow:["#7a7550","#b8222a","#4d5a3a","Georgi Schukow, sowjetischer Marschall. 
 monty:["#8b7d55","#b8222a","#5b5f45","Bernard Montgomery, siegte 1942 bei El Alamein gegen Rommel und führte die britischen Truppen in der Normandie."],
 patton:["#6b6440","#d8c9a0","#55583a","George S. Patton, amerikanischer Panzergeneral. Schneller Vorstoß durch Frankreich 1944 und Entsatz von Bastogne."],
 degaulle:["#86805a","#2f5bd0","#6a6d55","Charles de Gaulle, Panzeroffizier 1940 und Führer des Freien Frankreichs im Exil."]});
-{const add=(c,ks)=>{const e=CITY.find(x=>x[0]==c);if(e)e[2].push(...ks)};add("berlin",["hind","rommel","bismarck"]);add("jeru",["baldwin"]);add("paris",["albret","foch","degaulle"]);add("london",["henry5","haig","monty"]);add("moskau",["brus","schukow"]);add("wien",["conrad"]);add("kon",["kemal"]);add("amerika",["pershing","patton"])}
+{const add=(c,ks)=>{const e=CITY.find(x=>x[0]==c);if(e)e[2].push(...ks)};add("berlin",["hind","rommel","bismarck"]);add("jeru",["baldwin"]);add("paris",["albret","foch","degaulle"]);add("london",["henry5","haig","monty"]);add("moskau",["brus","schukow"]);add("wien",["conrad"]);add("kon",["kemal"]);add("amerika",["pershing","patton"]);add("wien",["sobieski"]);add("kon",["karamustafa"])}
 const CITYW={eu:CITY,got:[["stark","Haus Stark",["stark"]],["grau","Haus Graufreud",["grau"]],["tully","Haus Tully",["tully"]],["arryn","Haus Arryn",["arryn"]],["lann","Haus Lannister",["lann"]],["targ","Haus Targaryen",["targ"]],["tyrell","Haus Tyrell",["tyrell"]],["bara","Haus Baratheon",["bara"]],["mart","Haus Martell",["mart"]],["wild","Freies Volk",["wild"]],["doth","Dothraki",["doth"]],["unbef","Unbefleckte",["unbef"]]],
 sea:SEAB.map(b=>[b.k,b.n,[b.a,b.b]]),lotr:[["shire","Auenland",["shire"]],["elben","Lothlórien",["elben"]],["zwerge","Erebor",["zwerge"]],["dues","Düsterwald",["dues"]],["isen","Isengard",["isen"]],["rohan","Rohan",["rohan"]],["gondor","Gondor",["gondor"]],["mordor","Mordor",["mordor"]],["harad","Harad",["harad"]]]};
 const GCT={};for(const w in CITYW)CITYW[w].forEach(c=>c[2].forEach(k=>{if(G[k])GCT[k]=[w,c[0]]}));Object.keys(G).forEach(k=>{if(!GCT[k]&&!G[k].sea){GCT[k]=["eu","rom"];CITY[0][2].push(k)}});
